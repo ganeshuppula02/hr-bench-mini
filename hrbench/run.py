@@ -172,18 +172,30 @@ def main():
     ap.add_argument("--allow-python", action="store_true", help="give the agent a run_python tool")
     ap.add_argument("--tasks", help="comma-separated task id prefixes, e.g. T01,T07")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--resume", action="store_true",
+                    help="keep the completed runs in this model's results file and only redo missing or failed ones")
     args = ap.parse_args()
     if not args.model:
         args.model = "claude-opus-5-5" if args.agent == "claude" else "gemini-3.8-flash"
 
     tasks = [t for t in TASKS if not args.tasks or any(t["id"].startswith(p) for p in args.tasks.split(","))]
-    jobs = [(t, i) for t in tasks for i in range(args.k)]
-    with ThreadPoolExecutor(args.workers) as ex:
-        runs = list(ex.map(lambda j: run_one(args.agent, j[0], args.model, args.allow_python, args.effort), jobs))
-
     label = args.agent if args.agent in ("oracle", "empty") else f"{args.model}{'+python' if args.allow_python else ''}"
     if args.agent == "claude":
         label += f"-{args.effort}"
+    out = RESULTS / f"{label.replace('/', '_')}_k{args.k}.json"
+
+    # --resume: completed runs are kept as they are; only runs that are missing or hit an API error are redone.
+    kept = []
+    if args.resume and out.exists():
+        kept = [r for r in json.loads(out.read_text())["runs"] if not r["error"]]
+    have = {t["id"]: sum(1 for r in kept if r["task"] == t["id"]) for t in tasks}
+    jobs = [(t, i) for t in tasks for i in range(max(0, args.k - have[t["id"]]))]
+    if args.resume:
+        print(f"Resuming {label}: keeping {len(kept)} completed run(s), running {len(jobs)} more.")
+    with ThreadPoolExecutor(args.workers) as ex:
+        new_runs = list(ex.map(lambda j: run_one(args.agent, j[0], args.model, args.allow_python, args.effort), jobs))
+    # Failed retries are kept in the file (as errors) only while a task still has fewer than k completed runs.
+    runs = kept + new_runs
     print(f"\nHR-Bench Mini — {label} — k={args.k}\n")
     # API/infrastructure failures are excluded from scores (they say nothing about the model).
     # pass^k is only reported when all k runs of a task actually completed.
@@ -210,7 +222,6 @@ def main():
         print(f"\n{len(errs)}/{len(runs)} run(s) excluded due to API/infrastructure errors, e.g. {errs[0]['error'][:160]}")
 
     RESULTS.mkdir(exist_ok=True)
-    out = RESULTS / f"{label.replace('/', '_')}_k{args.k}.json"
     out.write_text(json.dumps(dict(label=label, k=args.k, runs=runs), indent=1, default=str))
     print(f"\nFull transcripts of answers + grading details: {out}")
 
