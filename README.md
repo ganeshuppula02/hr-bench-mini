@@ -41,6 +41,8 @@ python -m hrbench.run --agent gemini --model gemini-3.8-flash -k 3
 python -m hrbench.run --agent gemini --model gemini-3.8-flash -k 3 --allow-python
 python -m hrbench.run --agent claude -k 3                         # Claude Opus 5.5
 python -m hrbench.run --agent claude --model claude-haiku-5-5 -k 3
+python -m hrbench.run --agent gemini --model gemini-3.8-flash -k 3 --resume   # re-run only failed/missing runs
+python -m hrbench.report                     # side-by-side table -> results/comparison.md
 ```
 
 Set `GEMINI_API_KEY` to run Gemini models, or `ANTHROPIC_API_KEY` to run Claude models (`--effort low|medium|high|xhigh|max`, default high). Results (every answer + why it failed) go to `results/`.
@@ -48,34 +50,43 @@ Set `GEMINI_API_KEY` to run Gemini models, or `ANTHROPIC_API_KEY` to run Claude 
 
 ## Results
 
-**Preliminary — one small model, incomplete run.** `gemini-3.5-flash-lite`, file tools only (no Python), k=3, Nov 2026.
-18 of 30 runs completed; 12 were lost to API timeouts/quota limits and are **excluded**, not counted as failures.
+Two small Gemini models, file tools only (no Python), k=3 (each task run 3 times), Dec 2026. **All 60 runs completed.**
+Full per-task table: [`results/comparison.md`](results/comparison.md) · every answer and why it failed: `results/*_k3.json`.
 
-| Task | Completed runs | pass@1 | Avg. partial credit |
-|---|---|---|---|
-| T01 headcount | 3 | 0% | 25% |
-| T02 dedupe import | 3 | 33% | 83% |
-| T03 leave balance | 2 | 0% | 25% |
-| T04 net pay | 3 | 0% | 0% |
-| T05 overtime | 2 | 0% | 0% |
-| T06 expense audit | 3 | 0% | 37% |
-| T07 leave approvals | 2 | 0% | 54% |
-| T08–T10 | 0 | n/a | n/a |
-| **Scored tasks (7)** | | **5%** | **32%** |
+| Task | gemini-3.5-flash-lite | gemini-3.1-flash-lite |
+|---|---|---|
+| T01 headcount (easy) | 0% · 25% | 0% · 17% |
+| T02 dedupe import (easy) | **33%** · 83% | 0% · 75% |
+| T03 leave balance | 0% · 25% | 0% · 8% |
+| T04 net pay | 0% · 0% | 0% · 0% |
+| T05 overtime | 0% · 0% | 0% · 0% |
+| T06 expense audit | 0% · 37% | 0% · 39% |
+| T07 leave approvals (hard) | 0% · 55% | 0% · 48% |
+| T08 final settlement (hard) | 0% · 0% | 0% · 0% |
+| T09 parental eligibility | 0% · 62% | 0% · 42% |
+| T10 total payroll (hard) | 0% · 0% | 0% · 0% |
+| **Overall** | **3%** fully correct · **29%** partial | **0%** · **23%** |
+| pass^3 (correct in all 3 runs) | 0 of 10 tasks | 0 of 10 tasks |
 
-pass^3 (passes all 3 runs): 0 of the 4 tasks with 3 completed runs.
+Each cell: fully correct (pass@1) · average partial credit.
+
+What this shows:
+- **Neither model can be trusted with these tasks unsupervised.** 1 fully correct answer out of 60 runs, and no task was solved every time.
+- **Anything with arithmetic scored zero** (net pay, overtime, final settlement, total payroll) for both models. Answers also swing run to run: for one employee's final settlement the newer model gave ₹1,05,625, ₹16,913 and ₹14,588 against a correct ₹24,005.
+- **The newer model is a little better on partial credit (29% vs 23%)**, mostly on rule-following tasks (parental eligibility, leave balance). With 30 runs each, treat this as a hint, not a ranking.
 
 Typical mistakes seen in the logs:
 - Marked a claim submitted **exactly** 60 days later as late (policy says *more than* 60) — in all 3 runs.
 - Marked a ₹650 meal claim submitted after 59 days as `LATE` instead of `MEAL_CAP` (miscounted days).
 - Approved a 3rd person off in the same team on the same day, and a request with only 2 days' notice.
-- Missed a duplicate new hire who had a different name but the same email as an existing employee (2 of 3 runs).
+- Missed a duplicate new hire who had a different name but the same email as an existing employee.
+- Undercounted headcount (e.g. Operations 4 instead of 7) after skimming the file instead of counting every row.
 
-Not yet run: the `--allow-python` setting, stronger models, and a complete k=3 pass. Treat these numbers as a demo of the harness, not a model ranking.
+Not run: stronger models. `gemini-3.5-flash` hit its free-tier cap of 20 requests/day after 4 of 30 runs (partial file kept in `results/`, not used above), and `gemma-4-31b-it` was overloaded and completed no runs. Also not run: the `--allow-python` setting, where models can calculate instead of doing arithmetic in their head; it is the obvious next experiment.
 
 ## Limitations (honest)
 
-- 10 tasks, 1 fictional company, 1 seed — a toy, not a leaderboard.
+- 10 tasks, 1 fictional company, 1 seed, 2 small models, k=3 — a toy, not a leaderboard.
 - The policy is simplified and fictional; it is **not** Indian labour law or real payroll rules.
 - Tasks have a single correct answer. Real HR work also has judgment calls (e.g. how to word a rejection), which this does not measure.
 - Reference solvers were hand-checked on a few cases, but a bug in a solver is a bug in the benchmark — issues welcome.
