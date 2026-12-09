@@ -26,7 +26,7 @@ TEAMS = {
 
 def write_csv(name, header, rows):
     with open(WORLD / name, "w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(header)
         w.writerows(rows)
 

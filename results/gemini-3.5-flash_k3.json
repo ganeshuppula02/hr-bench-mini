@@ -1,0 +1,326 @@
+{
+ "label": "gemini-3.5-flash",
+ "k": 3,
+ "runs": [
+  {
+   "task": "T01_headcount",
+   "passed": true,
+   "partial": 1.0,
+   "steps": 5,
+   "seconds": 109.3,
+   "detail": "",
+   "error": null,
+   "answer": {
+    "Engineering": 10,
+    "Sales": 8,
+    "Operations": 7,
+    "People": 3
+   }
+  },
+  {
+   "task": "T01_headcount",
+   "passed": true,
+   "partial": 1.0,
+   "steps": 5,
+   "seconds": 89.3,
+   "detail": "",
+   "error": null,
+   "answer": {
+    "Engineering": 10,
+    "Sales": 8,
+    "Operations": 7,
+    "People": 3
+   }
+  },
+  {
+   "task": "T01_headcount",
+   "passed": true,
+   "partial": 1.0,
+   "steps": 5,
+   "seconds": 121.7,
+   "detail": "",
+   "error": null,
+   "answer": {
+    "Engineering": 10,
+    "Sales": 8,
+    "Operations": 7,
+    "People": 3
+   }
+  },
+  {
+   "task": "T02_dedupe_import",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 373.4,
+   "detail": "missing=['N02', 'N03', 'N06', 'N07'] extra=[]",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T02_dedupe_import",
+   "passed": true,
+   "partial": 1.0,
+   "steps": 5,
+   "seconds": 139.2,
+   "detail": "missing=[] extra=[]",
+   "error": null,
+   "answer": [
+    "N02",
+    "N03",
+    "N06",
+    "N07"
+   ]
+  },
+  {
+   "task": "T02_dedupe_import",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 456.3,
+   "detail": "missing=['N02', 'N03', 'N06', 'N07'] extra=[]",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T03_leave_balance",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 275.0,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T03_leave_balance",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.6,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T03_leave_balance",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 275.5,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T04_net_pay",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.5,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T04_net_pay",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 492.2,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T04_net_pay",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.4,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T05_overtime",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 506.0,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T05_overtime",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.5,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T05_overtime",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.9,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T06_expense_audit",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.5,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T06_expense_audit",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 275.4,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T06_expense_audit",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.6,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T07_leave_approvals",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 275.4,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T07_leave_approvals",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.4,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T07_leave_approvals",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 275.3,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T08_final_settlement",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.5,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T08_final_settlement",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 275.4,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T08_final_settlement",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.4,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T09_parental_eligibility",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 275.3,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T09_parental_eligibility",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.4,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T09_parental_eligibility",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 275.3,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T10_total_payroll",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 274.5,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T10_total_payroll",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 275.3,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  },
+  {
+   "task": "T10_total_payroll",
+   "passed": false,
+   "partial": 0.0,
+   "steps": 0,
+   "seconds": 275.3,
+   "detail": "answer is not an object",
+   "error": "RuntimeError('Gemini kept failing: 429 {\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do')",
+   "answer": null
+  }
+ ]
+}
