@@ -89,7 +89,9 @@ def run_gemini(task, model, allow_python):
             action = json.loads(text)
             if isinstance(action, list):
                 action = action[0]
-        except (json.JSONDecodeError, IndexError):
+            if not isinstance(action, dict):
+                raise ValueError
+        except (json.JSONDecodeError, IndexError, ValueError):
             obs = "ERROR: reply was not a single JSON object"
         else:
             if action.get("action") == "submit":
